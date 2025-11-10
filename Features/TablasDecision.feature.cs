@@ -181,7 +181,7 @@ namespace AutomatizacionPOM.Features
     await testRunner.AndAsync(string.Format("define el importe \'{0}\'", c6_Importe), ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 21
-    await testRunner.ThenAsync(string.Format("el sistema muestra el mensaje esperado para tabla de decisión \'{0}\'", accionesEsperadas), ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+    await testRunner.ThenAsync(string.Format("el sistema espera el mensaje esperado para tabla de decisión \'{0}\'", accionesEsperadas), ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();

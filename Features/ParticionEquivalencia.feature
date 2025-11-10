@@ -14,7 +14,7 @@
   Scenario Outline: Validación de particiones equivalentes del DNI
     When selecciona tipo de documento para equivalencia '<Boleta Electrónica>'
     And ingresa número de documento para equivalencia '<dni>'
-    Then el sistema muestra el mensaje esperado para equivalencia '<resultado>'
+    Then el sistema espera el mensaje esperado para equivalencia '<resultado>'
 
     Examples:
       | dni        | resultado                                                        |
@@ -26,7 +26,7 @@
   Scenario Outline: Validación de particiones equivalentes del RUC
     When selecciona tipo de documento para equivalencia '<Factura Electrónica>'
     And ingresa número de documento para equivalencia '<ruc>'
-    Then el sistema muestra el mensaje esperado para equivalencia '<resultado>'
+    Then el sistema espera el mensaje esperado para equivalencia '<resultado>'
 
     Examples:
       | ruc          | resultado                                                        |

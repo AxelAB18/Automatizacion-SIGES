@@ -297,3 +297,4 @@ C:\Trabajos\Trabajo_U\Taller\TallerTsol\AutomatizacionPOM\obj\Debug\net8.0\refin
 C:\Trabajos\Trabajo_U\Taller\TallerTsol\AutomatizacionPOM\obj\Debug\net8.0\AutomatizacionPOM.pdb
 C:\Trabajos\Trabajo_U\Taller\TallerTsol\AutomatizacionPOM\obj\Debug\net8.0\AutomatizacionPOM.genruntimeconfig.cache
 C:\Trabajos\Trabajo_U\Taller\TallerTsol\AutomatizacionPOM\obj\Debug\net8.0\ref\AutomatizacionPOM.dll
+C:\Trabajos\Trabajo_U\Taller\TallerTsol\AutomatizacionPOM\obj\Debug\net8.0\AutomatizacionPOM.sourcelink.json

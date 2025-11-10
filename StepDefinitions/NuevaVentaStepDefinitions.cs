@@ -1,75 +1,88 @@
-using AutomatizacionPOM.Pages;
-using Microsoft.VisualBasic.FileIO;
+﻿using AutomatizacionPOM.Pages;
 using OpenQA.Selenium;
 using Reqnroll;
-using System;
+using System.Threading;
 
 namespace AutomatizacionPOM.StepDefinitions
 {
     [Binding]
     public class NuevaVentaStepDefinitions
     {
-        private IWebDriver driver;
-        RegistroVentaPage newSale;
+        private readonly IWebDriver driver;
+        private readonly NuevaVentaPage nuevaVenta;
 
         public NuevaVentaStepDefinitions(IWebDriver driver)
         {
             this.driver = driver;
-            this.newSale = new RegistroVentaPage(driver);
+            nuevaVenta = new NuevaVentaPage(driver);
         }
 
-        [When("el usuario agrega el concepto {string}")]
-        public void WhenElUsuarioAgregaElConcepto(string _concepto)
+        [When("selecciona tipo de documento de venta {string}")]
+        public void WhenSeleccionaTipoDeDocumentoVenta(string tipo)
         {
-            newSale.SelectConcept(_concepto);
+            nuevaVenta.SelectDocumentType(tipo);
         }
 
-        [When("ingresa la cantidad {string}")]
-        public void WhenIngresaLaCantidad(string _cantidad)
+
+        [When("selecciona concepto de producto de venta {string}")]
+        public void WhenSeleccionaConceptoDeProducto(string producto)
         {
-            newSale.EnterAmount(_cantidad);
+            nuevaVenta.SelectProductByKeyword(producto);
         }
 
-        [When("selecciona igv")]
-        public void WhenSeleccionaIgv()
+        [When("ingresa importe de producto {string}")]
+        public void WhenIngresaImporteDeProducto(string importe)
         {
-            newSale.ClicIGV();
+            nuevaVenta.EnterProductAmount(importe);
         }
 
-        [When("selecciona al cliente con documento {string}")]
-        public void WhenSeleccionaAlClienteConDocumento(string dni)
+        [When("ingresa cliente con DNI {string}")]
+        public void WhenIngresaClienteConDNI(string dni)
         {
-            newSale.EnterCustomer(dni);
+            nuevaVenta.EnterCustomerDocument(dni);
         }
 
-        [When("selecciona el tipo de comprobante {string}")]
-        public void WhenSeleccionaElTipoDeComprobante(string option)
+        [When("ingresa cliente con RUC {string}")]
+        public void WhenIngresaClienteConRUC(string ruc)
         {
-            newSale.SelectTypeDocument(option);
+            nuevaVenta.EnterCustomerDocument(ruc);
         }
 
-        [When("selecciona el tipo de pago {string}")]
-        public void WhenSeleccionaElTipoDePago(string pago)
+        [When("selecciona tipo del pago de venta {string}")]
+        public void WhenSeleccionaTipoDePago(string tipoPago)
         {
-            newSale.SelectPaymentType(pago);
+            nuevaVenta.SelectPaymentType(tipoPago);
         }
 
-        [When("selecciona el medio de pago {string}")]
-        public void WhenSeleccionaElMedioDePago(string option)
+        [When("selecciona medio de pago {string}")]
+        public void WhenSeleccionaMedioDePago(string medio)
         {
-            newSale.PaymentMethod(option);
+            nuevaVenta.SelectMedioPago(medio);
         }
 
-        [When("ingrese la informacion del pago {string}")]
-        public void WhenIngreseLaInformacionDelPago(string value)
+        [When("agrega valor entregado {string}")]
+        public void WhenAgregaValorEntregado(string valor)
         {
-            newSale.InformationPayment(value);
+            nuevaVenta.EnterPaymentValue(valor);
+        }
+
+        [When("selecciona banco {string}")]
+        public void WhenSeleccionaBanco(string banco)
+        {
+            nuevaVenta.SelectBank(banco);
+        }
+
+        [When("agrega información de pago {string}")]
+        public void WhenAgregaInformacionDePago(string info)
+        {
+            nuevaVenta.EnterPaymentInfo(info);
         }
 
         [Then("la venta se guarda correctamente")]
         public void ThenLaVentaSeGuardaCorrectamente()
         {
-            newSale.SaveSale();
+            nuevaVenta.SaveSale();
+            Thread.Sleep(2000);
         }
     }
 }

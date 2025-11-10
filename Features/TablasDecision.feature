@@ -18,7 +18,7 @@
     And define el número de comprobante '<C4_NumComprobante>'
     And selecciona producto '<C5_Producto>'
     And define el importe '<C6_Importe>'
-    Then el sistema muestra el mensaje esperado para tabla de decisión '<Acciones esperadas>'
+    Then el sistema espera el mensaje esperado para tabla de decisión '<Acciones esperadas>'
 
     Examples:
       | C1_DNI | C2_RUC | C3_Serie | C4_NumComprobante | C5_Producto | C6_Importe | Acciones esperadas   |

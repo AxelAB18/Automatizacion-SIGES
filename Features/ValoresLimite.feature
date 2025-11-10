@@ -13,7 +13,7 @@
   Scenario Outline: Validación de valores límite del DNI
     When selecciona tipo de documento 'Boleta Electrónica'
     And ingresa número de documento '<dni>'
-    Then el sistema muestra el mensaje esperado '<resultado>'
+    Then el sistema espera el mensaje esperado '<resultado>'
 
     Examples:
       | dni       | resultado                                                        |
@@ -25,7 +25,7 @@
   Scenario Outline: Validación de valores límite del RUC
     When selecciona tipo de documento 'Factura Electrónica'
     And ingresa número de documento '<ruc>'
-    Then el sistema muestra el mensaje esperado '<resultado>'
+    Then el sistema espera el mensaje esperado '<resultado>'
 
     Examples:
       | ruc         | resultado                                                        |

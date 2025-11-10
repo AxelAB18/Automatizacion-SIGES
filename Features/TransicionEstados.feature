@@ -17,7 +17,7 @@
     Then el sistema debería mostrar el resultado '<ResultadoEsperado>'
 
     Examples:
-      | EstadoInicial | AccionEjecutada                        | ResultadoEsperado   |
-      | Creada        | Rellenar algunos campos incompletos     | INCONSISTENCIA(S):  |
-      | Incompleta    | Completar todos los campos válidos      |                     |
-      | Creada        | Completar todos los campos válidos      |                     |
+      | EstadoInicial | AccionEjecutada                    | ResultadoEsperado  |
+      | Creada        | Rellenar algunos campos incompletos | INCONSISTENCIA(S): |
+      | Incompleta    | Completar todos los campos válidos  |                    |
+      | Creada        | Completar todos los campos válidos  |                    |
